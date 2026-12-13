@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light dark;
+  --bg-canvas: light-dark(#fafafa, #111214);
+  --bg-card: light-dark(#ffffff, #181a1e);
+  --bg-subtle: light-dark(#f4f4f5, #202328);
+  --border-color: light-dark(#e4e4e7, #272a30);
+  --text-primary: light-dark(#18181b, #f4f4f5);
+  --text-secondary: light-dark(#52525b, #a1a1aa);
+  --accent-color: light-dark(#2563eb, #3b82f6);
+  --accent-bg: light-dark(#eff6ff, #172554);
+  --success-text: light-dark(#047857, #34d399);
+  --success-bg: light-dark(#ecfdf5, #064e3b);
+  --danger-text: light-dark(#be123c, #fb7185);
+  --danger-bg: light-dark(#fff1f2, #4c0519);
+  --warning-text: light-dark(#b45309, #fbbf24);
+  --warning-bg: light-dark(#fffbeb, #451a03);
+}
+
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.table-wrapper {
+  overflow: auto;
+  max-inline-size: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--bg-card);
+}
+
+.table-wrapper:focus-visible {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+.katex-display {
+  margin: 0.5rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.25rem;
+}
+
+.nav-tab {
+  position: relative;
+}
+
+.nav-tab[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 2px solid var(--accent-color);
+}
