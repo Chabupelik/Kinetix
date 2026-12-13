@@ -18,7 +18,6 @@ class Settings(BaseSettings):
     app_name: str = "Kinetix"
     app_version: str = "1.0.0"
     show_docs: bool = True
-    backend_port: int = 51235
     cors_origins: str = "*"
 
     @property

@@ -39,7 +39,7 @@ tests/               # Модульные и API-тесты (pytest)
 python -m venv .venv
 source .venv/bin/activate  # или .venv\Scripts\Activate.ps1 на Windows
 pip install -r requirements.txt -r requirements-dev.txt
-uvicorn app.main:app --host 127.0.0.1 --port 51235 --reload
+uvicorn app.main:app --host 127.0.0.1 --port 51236 --reload
 ```
 
 ### Frontend
