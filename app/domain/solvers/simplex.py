@@ -433,6 +433,16 @@ def solve_simplex(req: SimplexRequest) -> SimplexSolution:
     )
 
     if p2_status == "unbounded":
+        unbounded_tex = (
+            r"F \to -\infty\text{ (не ограничена снизу)}"
+            if req.sense == "min"
+            else r"F \to +\infty\text{ (не ограничена сверху)}"
+        )
+        unbounded_msg = (
+            "Целевая функция не ограничена снизу (F → −∞) на области допустимых решений."
+            if req.sense == "min"
+            else "Целевая функция не ограничена сверху (F → +∞) на области допустимых решений."
+        )
         return SimplexSolution(
             status="unbounded",
             sense=req.sense,
@@ -440,8 +450,8 @@ def solve_simplex(req: SimplexRequest) -> SimplexSolution:
             canonical_description=canonical_desc,
             canonical_latex=canonical_latex,
             tableaux=tableaux,
-            summary="Целевая функция не ограничена на области допустимых решений.",
-            summary_latex=r"F \to \infty\text{ (не ограничена)}",
+            summary=unbounded_msg,
+            summary_latex=unbounded_tex,
         )
 
     sol_vals = [Fraction(0)] * n

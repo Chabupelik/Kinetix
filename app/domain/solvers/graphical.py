@@ -356,13 +356,21 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
     ]
 
     if is_unbounded_obj:
+        unbounded_tex = (
+            r"F \to -\infty\text{ (не ограничена снизу)}"
+            if req.sense == "min"
+            else r"F \to +\infty\text{ (не ограничена сверху)}"
+        )
+        unbounded_msg = (
+            "Целевая функция не ограничена снизу (F → −∞) на неограниченной области допустимых решений."
+            if req.sense == "min"
+            else "Целевая функция не ограничена сверху (F → +∞) на неограниченной области допустимых решений."
+        )
         steps.append(
             GraphicalStep(
                 title="Шаг 4. Вывод",
-                description=(
-                    "Целевая функция не ограничена в направлении улучшения на неограниченной ОДР."
-                ),
-                latex=[r"F \to \text{не ограничена}"],
+                description=unbounded_msg,
+                latex=[unbounded_tex],
             )
         )
         return GraphicalSolution(
@@ -382,8 +390,8 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
                 vertices=vertices,
                 gradient_vector=(float(c1), float(c2)),
             ),
-            summary="Целевая функция не ограничена на области допустимых решений.",
-            summary_latex=r"F\text{ не ограничена на ОДР}",
+            summary=unbounded_msg,
+            summary_latex=unbounded_tex,
         )
 
     multiple_optima = len(optimal_vertices) >= 2

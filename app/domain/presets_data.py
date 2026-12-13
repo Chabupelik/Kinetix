@@ -29,14 +29,13 @@ def get_presets_bundle() -> PresetsBundle:
     )
 
     simplex_v6 = SimplexRequest(
-        sense="max",
-        objective=[6, 5, 4],
+        sense="min",
+        objective=[1, -4],
         constraints=[
-            LinearConstraint(coeffs=[2, 1, 1], sign="<=", rhs=180),
-            LinearConstraint(coeffs=[1, 3, 2], sign="<=", rhs=300),
-            LinearConstraint(coeffs=[2, 1, 2], sign="<=", rhs=240),
+            LinearConstraint(coeffs=[3, 5], sign=">=", rhs=8),
+            LinearConstraint(coeffs=[-3, 10], sign="<=", rhs=16),
         ],
-        variable_names=["x_1", "x_2", "x_3"],
+        variable_names=["x_1", "x_2"],
     )
 
     # 12-variable LP equivalent of Variant 6 transportation problem (dropping B4 redundant eq)
@@ -80,13 +79,12 @@ def get_presets_bundle() -> PresetsBundle:
     )
 
     graphical_v6 = GraphicalRequest(
-        sense="max",
-        c1=4,
-        c2=3,
+        sense="min",
+        c1=1,
+        c2=-4,
         constraints=[
-            GraphicalConstraint(a1=2, a2=1, sign="<=", rhs=10, label="I"),
-            GraphicalConstraint(a1=1, a2=1, sign="<=", rhs=7, label="II"),
-            GraphicalConstraint(a1=1, a2=2, sign="<=", rhs=12, label="III"),
+            GraphicalConstraint(a1=3, a2=5, sign=">=", rhs=8, label="I"),
+            GraphicalConstraint(a1=-3, a2=10, sign="<=", rhs=16, label="II"),
         ],
         non_negative_x1=True,
         non_negative_x2=True,
@@ -129,11 +127,11 @@ def get_presets_bundle() -> PresetsBundle:
         simplex=[
             NamedPresetSimplex(
                 id="variant_6_lp",
-                title="Учебная задача ЛП (3 переменные)",
-                subtitle="max F = 6x₁ + 5x₂ + 4x₃ при 3 ограничениях",
+                title="Вариант №6 (стр. 9)",
+                subtitle="min F = x₁ − 4x₂ при 3x₁ + 5x₂ ≥ 8, −3x₁ + 10x₂ ≤ 16",
                 description=(
-                    "Типовая задача линейного программирования (3 переменные, 3 ограничения ≤) "
-                    "для разбора классического симплекс-метода."
+                    "Задача из методички (стр. 9, Вариант №6): двухфазный симплекс-метод "
+                    "показывает, что целевая функция не ограничена снизу (F → −∞)."
                 ),
                 payload=simplex_v6,
             ),
@@ -151,11 +149,11 @@ def get_presets_bundle() -> PresetsBundle:
         graphical=[
             NamedPresetGraphical(
                 id="variant_6_graphical",
-                title="Учебная задача 2D ЛП (графический)",
-                subtitle="max F = 4x₁ + 3x₂ при 3 ограничениях",
+                title="Вариант №6 (стр. 9)",
+                subtitle="min F = x₁ − 4x₂ при 3x₁ + 5x₂ ≥ 8, −3x₁ + 10x₂ ≤ 16",
                 description=(
-                    "Типовая двумерная задача ЛП (x₁, x₂) с выпуклым многоугольником "
-                    "области допустимых решений."
+                    "Задача из методички (стр. 9, Вариант №6): ОДР не ограничена с вершинами "
+                    "A(0; 8/5) и B(8/3; 0), вдоль луча (10; 3) функция F → −∞."
                 ),
                 payload=graphical_v6,
             )

@@ -51,10 +51,17 @@ const gradientEnd = computed(() => {
   const [gx, gy] = props.plot.gradient_vector;
   const len = Math.hypot(gx, gy);
   if (len < 1e-9) return null;
-  const scale = Math.min(spanX.value, spanY.value) * 0.22;
+  const ux = gx / len;
+  const uy = gy / len;
+  let maxScale = Math.min(spanX.value, spanY.value) * 0.22;
+  if (ux > 1e-9) maxScale = Math.min(maxScale, (props.plot.x_max * 0.85) / ux);
+  if (ux < -1e-9) maxScale = Math.min(maxScale, (props.plot.x_min * 0.85) / ux);
+  if (uy > 1e-9) maxScale = Math.min(maxScale, (props.plot.y_max * 0.85) / uy);
+  if (uy < -1e-9) maxScale = Math.min(maxScale, (props.plot.y_min * 0.85) / uy);
+  if (maxScale <= 0) return null;
   return {
-    x: (gx / len) * scale,
-    y: (gy / len) * scale,
+    x: ux * maxScale,
+    y: uy * maxScale,
   };
 });
 </script>

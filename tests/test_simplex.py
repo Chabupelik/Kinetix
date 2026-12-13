@@ -8,6 +8,21 @@ from app.schemas.simplex import LinearConstraint, SimplexRequest
 def test_variant_6_lp_preset() -> None:
     preset = get_presets_bundle().simplex[0].payload
     sol = solve_simplex(preset)
+    assert sol.status == "unbounded"
+    assert sol.sense == "min"
+
+
+def test_standard_lp_max_optimum() -> None:
+    req = SimplexRequest(
+        sense="max",
+        objective=[6, 5, 4],
+        constraints=[
+            LinearConstraint(coeffs=[2, 1, 1], sign="<=", rhs=180),
+            LinearConstraint(coeffs=[1, 3, 2], sign="<=", rhs=300),
+            LinearConstraint(coeffs=[2, 1, 2], sign="<=", rhs=240),
+        ],
+    )
+    sol = solve_simplex(req)
     assert sol.status == "optimal"
     assert sol.optimal_value is not None
     assert sol.optimal_value.exact == "708"

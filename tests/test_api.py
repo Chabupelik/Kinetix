@@ -37,11 +37,15 @@ def test_presets_and_solve_endpoints() -> None:
 
     sx_res = client.post("/api/solve/simplex", json=bundle["simplex"][0]["payload"])
     assert sx_res.status_code == 200
-    assert sx_res.json()["data"]["optimal_value"]["exact"] == "708"
+    assert sx_res.json()["data"]["status"] == "unbounded"
+
+    sx_tr_res = client.post("/api/solve/simplex", json=bundle["simplex"][1]["payload"])
+    assert sx_tr_res.status_code == 200
+    assert sx_tr_res.json()["data"]["optimal_value"]["exact"] == "450"
 
     gr_res = client.post("/api/solve/graphical", json=bundle["graphical"][0]["payload"])
     assert gr_res.status_code == 200
-    assert gr_res.json()["data"]["optimal_value"]["exact"] == "24"
+    assert gr_res.json()["data"]["status"] == "unbounded"
 
     q_res = client.post("/api/solve/queueing", json=bundle["queueing"][0]["payload"])
     assert q_res.status_code == 200

@@ -8,6 +8,26 @@ from app.schemas.graphical import GraphicalConstraint, GraphicalRequest
 def test_variant_6_graphical_preset() -> None:
     preset = get_presets_bundle().graphical[0].payload
     sol = solve_graphical(preset)
+    assert sol.status == "unbounded"
+    assert sol.is_bounded_region is False
+    assert [(v.x1.exact, v.x2.exact) for v in sol.plot.vertices] == [
+        ("0", "8/5"),
+        ("8/3", "0"),
+    ]
+
+
+def test_bounded_polygon_max_optimum() -> None:
+    req = GraphicalRequest(
+        sense="max",
+        c1=4,
+        c2=3,
+        constraints=[
+            GraphicalConstraint(a1=2, a2=1, sign="<=", rhs=10, label="I"),
+            GraphicalConstraint(a1=1, a2=1, sign="<=", rhs=7, label="II"),
+            GraphicalConstraint(a1=1, a2=2, sign="<=", rhs=12, label="III"),
+        ],
+    )
+    sol = solve_graphical(req)
     assert sol.status == "optimal"
     assert sol.is_bounded_region is True
     assert sol.multiple_optima is False
