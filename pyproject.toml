@@ -1,0 +1,25 @@
+[tool.ruff]
+line-length = 88
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP"]
+
+ignore = [
+    "E501",    # Line too long
+    "E741",    # Ambiguous short variable names
+    "B008",    # FastAPI Depends()
+    "UP046",   # Generic classes
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+follow_imports = "silent"
+warn_unused_ignores = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
