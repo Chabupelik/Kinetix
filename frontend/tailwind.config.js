@@ -8,6 +8,8 @@ export default {
           canvas: 'var(--bg-canvas)',
           card: 'var(--bg-card)',
           subtle: 'var(--bg-subtle)',
+          tableHead: 'var(--bg-table-head)',
+          rowAlt: 'var(--bg-row-alt)',
           border: 'var(--border-color)',
           text: 'var(--text-primary)',
           muted: 'var(--text-secondary)',

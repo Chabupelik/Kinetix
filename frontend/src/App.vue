@@ -81,7 +81,7 @@ const methods: { key: MethodKey; label: string }[] = [
             class="nav-tab px-3.5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors"
             :class="
               store.activeMethod === m.key
-                ? 'text-surface-accent'
+                ? 'text-surface-accent bg-surface-subtle/60 rounded-t-md'
                 : 'text-surface-muted hover:text-surface-text'
             "
             :aria-current="store.activeMethod === m.key ? 'page' : undefined"

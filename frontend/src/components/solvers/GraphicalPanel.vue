@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { Play, Plus, Trash2 } from 'lucide-vue-next';
 import { useSolverStore } from '@/stores/solver';
+import KatexFormula from '@/components/common/KatexFormula.vue';
 import GraphicalSteps from '@/components/solvers/GraphicalSteps.vue';
 import type { GraphicalConstraint, GraphicalRequest } from '@/types/solver';
 
@@ -19,6 +20,25 @@ const constraints = ref<GraphicalConstraint[]>([
 ]);
 
 const activePreset = computed(() => store.presets?.graphical[0] ?? null);
+
+const presetConditionLatex = computed(() => {
+  const p = activePreset.value?.payload;
+  if (!p) return [];
+  const fmt2 = (a1: number, a2: number) => {
+    const t1 = a1 === 0 ? '' : a1 === 1 ? 'x_1' : a1 === -1 ? '-x_1' : `${a1}x_1`;
+    if (a2 === 0) return t1 || '0';
+    const abs2 = Math.abs(a2);
+    const t2 = abs2 === 1 ? 'x_2' : `${abs2}x_2`;
+    if (!t1) return a2 < 0 ? `-${t2}` : t2;
+    return a2 < 0 ? `${t1} - ${t2}` : `${t1} + ${t2}`;
+  };
+  const lines = [`F(x_1, x_2) = ${fmt2(p.c1, p.c2)} \\to \\${p.sense}`];
+  p.constraints.forEach((con) => {
+    const signTex = con.sign === '<=' ? '\\le' : con.sign === '>=' ? '\\ge' : '=';
+    lines.push(`${fmt2(con.a1, con.a2)} ${signTex} ${con.rhs}`);
+  });
+  return lines;
+});
 
 async function solveCurrent() {
   if (store.mode === 'preset' && activePreset.value) {
@@ -78,17 +98,32 @@ onMounted(async () => {
 <template>
   <div class="space-y-6">
     <section class="rounded-lg border border-surface-border bg-surface-card p-5 space-y-4">
-      <div>
-        <h2 class="text-base font-semibold">
-          {{ store.mode === 'preset' ? activePreset?.title ?? 'Графический метод' : 'Графический (геометрический) метод (свой ввод)' }}
-        </h2>
-        <p class="text-sm text-surface-muted mt-0.5">
-          {{
-            store.mode === 'preset'
-              ? activePreset?.description
-              : 'Задайте целевую функцию от x₁, x₂ и систему ограничений на плоскости.'
-          }}
-        </p>
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div class="min-w-0">
+          <h2 class="text-base font-semibold">
+            {{ store.mode === 'preset' ? activePreset?.title ?? 'Графический метод' : 'Графический (геометрический) метод (свой ввод)' }}
+          </h2>
+          <p class="text-sm text-surface-muted mt-0.5 max-w-2xl">
+            {{
+              store.mode === 'preset'
+                ? activePreset?.description
+                : 'Задайте целевую функцию от x₁, x₂ и систему ограничений на плоскости.'
+            }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Preset math formulation -->
+      <div
+        v-if="store.mode === 'preset' && presetConditionLatex.length"
+        class="rounded-md border border-surface-border bg-surface-subtle px-4 py-3 space-y-1 text-sm overflow-x-auto"
+      >
+        <div class="text-[11px] font-medium uppercase tracking-wider text-surface-muted mb-1">
+          Математическая постановка
+        </div>
+        <div v-for="(line, idx) in presetConditionLatex" :key="idx">
+          <KatexFormula :latex="line" />
+        </div>
       </div>
 
       <form v-if="store.mode === 'custom'" class="space-y-4" @submit.prevent="solveCurrent">
@@ -133,7 +168,7 @@ onMounted(async () => {
             <span class="text-xs font-medium text-surface-muted">Ограничения:</span>
             <button
               type="button"
-              class="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
+              class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
               @click="addConstraint"
             >
               <Plus class="w-3.5 h-3.5" /> Ограничение
@@ -191,7 +226,7 @@ onMounted(async () => {
           <button
             type="submit"
             :disabled="store.loading"
-            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
+            class="h-9 inline-flex items-center gap-2 px-4 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
           >
             <Play class="w-4 h-4" />
             <span>Построить и решить</span>

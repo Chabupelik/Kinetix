@@ -58,12 +58,12 @@ onMounted(async () => {
 <template>
   <div class="space-y-6">
     <section class="rounded-lg border border-surface-border bg-surface-card p-5 space-y-4">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div class="min-w-0">
           <h2 class="text-base font-semibold">
             {{ store.mode === 'preset' ? activePreset?.title ?? 'Система массового обслуживания' : 'Расчёт СМО (свой ввод)' }}
           </h2>
-          <p class="text-sm text-surface-muted mt-0.5">
+          <p class="text-sm text-surface-muted mt-0.5 max-w-2xl">
             {{
               store.mode === 'preset'
                 ? activePreset?.description
@@ -72,11 +72,14 @@ onMounted(async () => {
           </p>
         </div>
 
-        <div v-if="store.mode === 'preset' && presets.length" class="flex items-center gap-2">
-          <label class="text-xs text-surface-muted">Вариант:</label>
+        <div v-if="store.mode === 'preset' && presets.length" class="shrink-0 flex items-center gap-2 md:justify-end">
+          <label for="q-preset-select" class="text-xs text-surface-muted whitespace-nowrap">
+            Вариант:
+          </label>
           <select
+            id="q-preset-select"
             v-model="selectedPresetId"
-            class="px-2.5 py-1.5 text-xs rounded-md border border-surface-border bg-surface-subtle text-surface-text"
+            class="h-9 w-64 sm:w-72 px-2.5 text-xs rounded-md border border-surface-border bg-surface-subtle text-surface-text"
           >
             <option v-for="p in presets" :key="p.id" :value="p.id">
               {{ p.title }}
@@ -149,7 +152,7 @@ onMounted(async () => {
           <button
             type="submit"
             :disabled="store.loading"
-            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
+            class="h-9 inline-flex items-center gap-2 px-4 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
           >
             <Play class="w-4 h-4" />
             <span>Рассчитать СМО</span>

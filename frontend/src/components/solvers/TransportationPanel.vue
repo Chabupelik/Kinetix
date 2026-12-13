@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue';
-import { Play, Plus, Trash2, CheckCircle2 } from 'lucide-vue-next';
+import { CheckCircle2, Play, Plus, Trash2 } from 'lucide-vue-next';
 import { useSolverStore } from '@/stores/solver';
 import TransportationSteps from '@/components/solvers/TransportationSteps.vue';
 import type { TransportationRequest } from '@/types/solver';
@@ -90,12 +90,12 @@ onMounted(async () => {
   <div class="space-y-6">
     <!-- Controls card -->
     <section class="rounded-lg border border-surface-border bg-surface-card p-5 space-y-4">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div class="min-w-0">
           <h2 class="text-base font-semibold">
             {{ store.mode === 'preset' ? activePreset?.title ?? 'Вариант №6' : 'Транспортная задача (свой ввод)' }}
           </h2>
-          <p class="text-sm text-surface-muted mt-0.5">
+          <p class="text-sm text-surface-muted mt-0.5 max-w-2xl">
             {{
               store.mode === 'preset'
                 ? activePreset?.description
@@ -104,11 +104,14 @@ onMounted(async () => {
           </p>
         </div>
 
-        <div class="flex flex-wrap items-center gap-2">
-          <label class="text-xs text-surface-muted">Опорный план:</label>
+        <div class="shrink-0 flex flex-wrap items-center gap-2 md:justify-end">
+          <label for="tr-init-method" class="text-xs text-surface-muted whitespace-nowrap">
+            Опорный план:
+          </label>
           <select
+            id="tr-init-method"
             v-model="initialMethod"
-            class="px-2.5 py-1.5 text-xs rounded-md border border-surface-border bg-surface-subtle text-surface-text"
+            class="h-9 w-64 px-2.5 text-xs rounded-md border border-surface-border bg-surface-subtle text-surface-text"
           >
             <option value="least_cost">Метод минимального элемента</option>
             <option value="northwest">Метод северо-западного угла</option>
@@ -116,21 +119,27 @@ onMounted(async () => {
 
           <button
             type="button"
-            class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md border border-surface-border bg-surface-subtle hover:bg-surface-canvas transition-colors"
+            class="h-9 inline-flex items-center gap-1.5 px-3 text-xs font-medium rounded-md border border-surface-border bg-surface-subtle hover:bg-surface-canvas whitespace-nowrap transition-colors"
             :disabled="store.loading"
             @click="checkViaSimplex"
           >
-            <CheckCircle2 class="w-3.5 h-3.5" />
+            <CheckCircle2 class="w-3.5 h-3.5 shrink-0" />
             <span>Проверить симплексом</span>
           </button>
         </div>
       </div>
 
       <!-- Preset condition matrix -->
-      <div v-if="store.mode === 'preset' && activePreset" class="table-wrapper" tabindex="0" role="region" aria-label="Условие Варианта №6">
+      <div
+        v-if="store.mode === 'preset' && activePreset"
+        class="table-wrapper"
+        tabindex="0"
+        role="region"
+        aria-label="Условие Варианта №6"
+      >
         <table class="w-full border-collapse text-sm tabular-nums">
           <thead>
-            <tr class="bg-surface-subtle border-b border-surface-border">
+            <tr class="bg-surface-tableHead border-b border-surface-border">
               <th scope="col" class="px-3 py-2 text-left font-medium text-surface-muted border-r border-surface-border">
                 Поставщики \ Потреб.
               </th>
@@ -150,6 +159,7 @@ onMounted(async () => {
               v-for="(row, i) in activePreset.payload.costs"
               :key="i"
               class="border-b border-surface-border"
+              :class="i % 2 === 1 ? 'bg-surface-rowAlt' : ''"
             >
               <th scope="row" class="px-3 py-2 text-left font-medium bg-surface-subtle border-r border-surface-border">
                 A{{ i + 1 }}
@@ -165,7 +175,7 @@ onMounted(async () => {
                 {{ activePreset.payload.supplies[i] }}
               </td>
             </tr>
-            <tr class="bg-surface-subtle">
+            <tr class="bg-surface-tableHead">
               <th scope="row" class="px-3 py-2 text-left font-medium text-surface-muted border-r border-surface-border">
                 Потребности bⱼ
               </th>
@@ -187,14 +197,14 @@ onMounted(async () => {
         <div class="flex flex-wrap gap-2">
           <button
             type="button"
-            class="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
             @click="addSupplier"
           >
             <Plus class="w-3.5 h-3.5" /> Поставщик
           </button>
           <button
             type="button"
-            class="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
             @click="addConsumer"
           >
             <Plus class="w-3.5 h-3.5" /> Потребитель
@@ -204,7 +214,7 @@ onMounted(async () => {
         <div class="table-wrapper" tabindex="0" role="region" aria-label="Редактор матрицы транспортной задачи">
           <table class="w-full border-collapse text-sm tabular-nums">
             <thead>
-              <tr class="bg-surface-subtle border-b border-surface-border">
+              <tr class="bg-surface-tableHead border-b border-surface-border">
                 <th scope="col" class="px-3 py-2 text-left font-medium text-surface-muted border-r border-surface-border">
                   A \ B
                 </th>
@@ -269,7 +279,7 @@ onMounted(async () => {
                   />
                 </td>
               </tr>
-              <tr class="bg-surface-subtle">
+              <tr class="bg-surface-tableHead">
                 <th scope="row" class="px-3 py-2 text-left font-medium text-surface-muted border-r border-surface-border">
                   Потреб. bⱼ
                 </th>
@@ -296,7 +306,7 @@ onMounted(async () => {
           <button
             type="submit"
             :disabled="store.loading"
-            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
+            class="h-9 inline-flex items-center gap-2 px-4 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
           >
             <Play class="w-4 h-4" />
             <span>Решить методом потенциалов</span>

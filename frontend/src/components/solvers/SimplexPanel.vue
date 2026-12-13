@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from 'vue';
 import { Play, Plus, Trash2 } from 'lucide-vue-next';
 import { useSolverStore } from '@/stores/solver';
+import KatexFormula from '@/components/common/KatexFormula.vue';
 import SimplexSteps from '@/components/solvers/SimplexSteps.vue';
 import type { LinearConstraint, SimplexRequest } from '@/types/solver';
 
@@ -20,6 +21,30 @@ const presets = computed(() => store.presets?.simplex ?? []);
 const activePreset = computed(
   () => presets.value.find((p) => p.id === selectedPresetId.value) ?? presets.value[0] ?? null,
 );
+
+const presetConditionLatex = computed(() => {
+  const p = activePreset.value?.payload;
+  if (!p) return [];
+  const names = p.variable_names ?? p.objective.map((_, i) => `x_{${i + 1}}`);
+  const fmtLin = (coeffs: number[]) => {
+    const terms: string[] = [];
+    coeffs.forEach((c, idx) => {
+      if (c === 0) return;
+      const absC = Math.abs(c);
+      const coef = absC === 1 ? '' : String(absC);
+      const term = `${coef}${names[idx]}`;
+      if (!terms.length) terms.push(c < 0 ? `-${term}` : term);
+      else terms.push(c < 0 ? ` - ${term}` : ` + ${term}`);
+    });
+    return terms.length ? terms.join('') : '0';
+  };
+  const lines = [`F = ${fmtLin(p.objective)} \\to \\${p.sense}`];
+  p.constraints.forEach((con) => {
+    const signTex = con.sign === '<=' ? '\\le' : con.sign === '>=' ? '\\ge' : '=';
+    lines.push(`${fmtLin(con.coeffs)} ${signTex} ${con.rhs}`);
+  });
+  return lines;
+});
 
 async function solveCurrent() {
   if (store.mode === 'preset' && activePreset.value) {
@@ -88,12 +113,12 @@ onMounted(async () => {
 <template>
   <div class="space-y-6">
     <section class="rounded-lg border border-surface-border bg-surface-card p-5 space-y-4">
-      <div class="flex flex-wrap items-start justify-between gap-4">
-        <div>
+      <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
+        <div class="min-w-0">
           <h2 class="text-base font-semibold">
             {{ store.mode === 'preset' ? activePreset?.title ?? 'Симплекс-метод' : 'Симплекс-метод (свой ввод)' }}
           </h2>
-          <p class="text-sm text-surface-muted mt-0.5">
+          <p class="text-sm text-surface-muted mt-0.5 max-w-2xl">
             {{
               store.mode === 'preset'
                 ? activePreset?.description
@@ -102,11 +127,14 @@ onMounted(async () => {
           </p>
         </div>
 
-        <div v-if="store.mode === 'preset' && presets.length" class="flex items-center gap-2">
-          <label class="text-xs text-surface-muted">Задача:</label>
+        <div v-if="store.mode === 'preset' && presets.length" class="shrink-0 flex items-center gap-2 md:justify-end">
+          <label for="sx-preset-select" class="text-xs text-surface-muted whitespace-nowrap">
+            Задача:
+          </label>
           <select
+            id="sx-preset-select"
             v-model="selectedPresetId"
-            class="px-2.5 py-1.5 text-xs rounded-md border border-surface-border bg-surface-subtle text-surface-text"
+            class="h-9 w-64 sm:w-72 px-2.5 text-xs rounded-md border border-surface-border bg-surface-subtle text-surface-text"
           >
             <option v-for="p in presets" :key="p.id" :value="p.id">
               {{ p.title }}
@@ -115,19 +143,32 @@ onMounted(async () => {
         </div>
       </div>
 
+      <!-- Preset math formulation -->
+      <div
+        v-if="store.mode === 'preset' && presetConditionLatex.length"
+        class="rounded-md border border-surface-border bg-surface-subtle px-4 py-3 space-y-1 text-sm overflow-x-auto"
+      >
+        <div class="text-[11px] font-medium uppercase tracking-wider text-surface-muted mb-1">
+          Математическая постановка
+        </div>
+        <div v-for="(line, idx) in presetConditionLatex" :key="idx">
+          <KatexFormula :latex="line" />
+        </div>
+      </div>
+
       <!-- Custom LP builder -->
       <form v-if="store.mode === 'custom'" class="space-y-4" @submit.prevent="solveCurrent">
         <div class="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            class="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
             @click="addVariable"
           >
             <Plus class="w-3.5 h-3.5" /> Переменная
           </button>
           <button
             type="button"
-            class="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
+            class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs rounded border border-surface-border bg-surface-subtle hover:bg-surface-canvas"
             @click="addConstraint"
           >
             <Plus class="w-3.5 h-3.5" /> Ограничение
@@ -217,7 +258,7 @@ onMounted(async () => {
           <button
             type="submit"
             :disabled="store.loading"
-            class="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
+            class="h-9 inline-flex items-center gap-2 px-4 text-sm font-medium rounded-md text-white bg-surface-accent hover:opacity-90 disabled:opacity-50"
           >
             <Play class="w-4 h-4" />
             <span>Решить симплекс-методом</span>
