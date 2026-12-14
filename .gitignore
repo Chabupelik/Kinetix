@@ -61,3 +61,6 @@ pnpm-debug.log*
 *.save.*
 report/
 repomix-output.*
+
+*.exe
+*.pdf
