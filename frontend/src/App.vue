@@ -11,9 +11,9 @@ import type { MethodKey } from '@/types/solver';
 const store = useSolverStore();
 
 const methods: { key: MethodKey; label: string }[] = [
-  { key: 'transportation', label: 'Метод потенциалов' },
-  { key: 'simplex', label: 'Симплекс-метод' },
   { key: 'graphical', label: 'Графический метод' },
+  { key: 'simplex', label: 'Симплекс-метод' },
+  { key: 'transportation', label: 'Метод потенциалов' },
   { key: 'queueing', label: 'СМО' },
 ];
 </script>

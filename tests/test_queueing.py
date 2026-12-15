@@ -21,13 +21,16 @@ def test_variant_1_azs_exact_fractions() -> None:
     assert len(sol.control_questions) == 6
 
 
-def test_variant_2_and_task_1_presets() -> None:
-    presets = get_presets_bundle().queueing
-    sol_v2 = solve_queueing(presets[1].payload)
+def test_variant_2_and_single_channel_models() -> None:
+    sol_v2 = solve_queueing(
+        QueueingRequest(channels=4, arrival_rate=5, service_time=1, queue_limit=0)
+    )
     assert sol_v2.idle_probability.exact == "8/523"
     assert sol_v2.refusal_probability.exact == "625/1569"
 
-    sol_t1 = solve_queueing(presets[2].payload)
+    sol_t1 = solve_queueing(
+        QueueingRequest(channels=1, arrival_rate=3, service_time=1, queue_limit=0)
+    )
     assert sol_t1.model_type == "M/M/n/0"
     assert "M/M/1/0" in sol_t1.model_title
     assert sol_t1.idle_probability.exact == "1/4"

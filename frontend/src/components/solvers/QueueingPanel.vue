@@ -72,7 +72,7 @@ onMounted(async () => {
           </p>
         </div>
 
-        <div v-if="store.mode === 'preset' && presets.length" class="shrink-0 flex items-center gap-2 md:justify-end">
+        <div v-if="store.mode === 'preset' && presets.length > 1" class="shrink-0 flex items-center gap-2 md:justify-end">
           <label for="q-preset-select" class="text-xs text-surface-muted whitespace-nowrap">
             Вариант:
           </label>

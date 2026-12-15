@@ -3,13 +3,15 @@ from __future__ import annotations
 from app.domain.presets_data import get_presets_bundle
 from app.domain.solvers import solve_simplex
 from app.schemas.simplex import LinearConstraint, SimplexRequest
+from app.services.preset_service import transportation_to_simplex
 
 
 def test_variant_6_lp_preset() -> None:
     preset = get_presets_bundle().simplex[0].payload
     sol = solve_simplex(preset)
     assert sol.status == "unbounded"
-    assert sol.sense == "min"
+    assert sol.sense == "max"
+    assert len(sol.tableaux) == 2
 
 
 def test_standard_lp_max_optimum() -> None:
@@ -31,8 +33,8 @@ def test_standard_lp_max_optimum() -> None:
 
 
 def test_variant_6_transportation_via_simplex() -> None:
-    preset = get_presets_bundle().simplex[1].payload
-    sol = solve_simplex(preset)
+    tr_preset = get_presets_bundle().transportation[0].payload
+    sol = solve_simplex(transportation_to_simplex(tr_preset))
     assert sol.status == "optimal"
     assert sol.optimal_value is not None
     assert sol.optimal_value.exact == "450"

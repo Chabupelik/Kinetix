@@ -16,7 +16,7 @@ import type {
 } from '@/types/solver';
 
 export const useSolverStore = defineStore('solver', () => {
-  const activeMethod = ref<MethodKey>('transportation');
+  const activeMethod = ref<MethodKey>('graphical');
   const mode = ref<AppMode>('preset');
   const presets = ref<PresetsBundle | null>(null);
   const presetsLoading = ref(false);
