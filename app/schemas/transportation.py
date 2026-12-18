@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 class TransportationRequest(BaseModel):
-
     supplies: list[float] = Field(min_length=2, max_length=12)
     demands: list[float] = Field(min_length=2, max_length=12)
     costs: list[list[float]] = Field(min_length=2, max_length=12)
@@ -18,7 +17,6 @@ class TransportationRequest(BaseModel):
 
 
 class TransportationCellInfo(BaseModel):
-
     row: int
     col: int
     cost: FormattedNumber
@@ -32,7 +30,6 @@ class TransportationCellInfo(BaseModel):
 
 
 class TransportationIteration(BaseModel):
-
     step_index: int
     title: str
     description: str
@@ -51,7 +48,6 @@ class TransportationIteration(BaseModel):
 
 
 class TransportationSolution(BaseModel):
-
     is_balanced: bool
     balance_note: str
     initial_method: Literal["least_cost", "northwest"]

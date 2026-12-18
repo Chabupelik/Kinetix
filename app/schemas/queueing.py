@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 class QueueingRequest(BaseModel):
-
     channels: int = Field(ge=1, le=50)
     arrival_rate: float = Field(gt=0)
     service_time: float | None = Field(default=None, gt=0)
@@ -17,7 +16,6 @@ class QueueingRequest(BaseModel):
 
 
 class QueueingStep(BaseModel):
-
     title: str
     description: str
     formula_latex: str
@@ -25,7 +23,6 @@ class QueueingStep(BaseModel):
 
 
 class QueueingStateProbability(BaseModel):
-
     state: int
     label: str
     probability: FormattedNumber
@@ -33,7 +30,6 @@ class QueueingStateProbability(BaseModel):
 
 
 class QueueingControlAnswer(BaseModel):
-
     number: int
     question: str
     symbol: str
@@ -42,7 +38,6 @@ class QueueingControlAnswer(BaseModel):
 
 
 class QueueingSolution(BaseModel):
-
     model_type: Literal["M/M/n/0", "M/M/n/m", "M/M/n/inf"]
     model_title: str
     channels: int

@@ -22,7 +22,6 @@ MAX_TRANSPORTATION_ITERATIONS = 100
 
 
 class _UnionFind:
-
     def __init__(self, size: int) -> None:
         self.parent = list(range(size))
 

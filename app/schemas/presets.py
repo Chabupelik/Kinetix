@@ -9,7 +9,6 @@ from app.schemas.transportation import TransportationRequest
 
 
 class NamedPresetTransportation(BaseModel):
-
     id: str
     title: str
     subtitle: str
@@ -18,7 +17,6 @@ class NamedPresetTransportation(BaseModel):
 
 
 class NamedPresetSimplex(BaseModel):
-
     id: str
     title: str
     subtitle: str
@@ -27,7 +25,6 @@ class NamedPresetSimplex(BaseModel):
 
 
 class NamedPresetGraphical(BaseModel):
-
     id: str
     title: str
     subtitle: str
@@ -36,7 +33,6 @@ class NamedPresetGraphical(BaseModel):
 
 
 class NamedPresetQueueing(BaseModel):
-
     id: str
     title: str
     subtitle: str
@@ -45,7 +41,6 @@ class NamedPresetQueueing(BaseModel):
 
 
 class PresetsBundle(BaseModel):
-
     transportation: list[NamedPresetTransportation]
     simplex: list[NamedPresetSimplex]
     graphical: list[NamedPresetGraphical]

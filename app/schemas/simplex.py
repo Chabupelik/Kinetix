@@ -8,14 +8,12 @@ from app.schemas.common import FormattedNumber
 
 
 class LinearConstraint(BaseModel):
-
     coeffs: list[float] = Field(min_length=1, max_length=30)
     sign: Literal["<=", ">=", "="] = "<="
     rhs: float
 
 
 class SimplexRequest(BaseModel):
-
     sense: Literal["max", "min"] = "max"
     objective: list[float] = Field(min_length=2, max_length=30)
     constraints: list[LinearConstraint] = Field(min_length=1, max_length=30)
@@ -23,7 +21,6 @@ class SimplexRequest(BaseModel):
 
 
 class SimplexTableau(BaseModel):
-
     iteration: int
     phase: int
     title: str
@@ -44,7 +41,6 @@ class SimplexTableau(BaseModel):
 
 
 class SimplexSolution(BaseModel):
-
     status: Literal["optimal", "unbounded", "infeasible"]
     sense: Literal["max", "min"]
     original_var_names: list[str]

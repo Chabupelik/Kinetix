@@ -14,7 +14,6 @@ from app.services.preset_service import transportation_to_simplex
 
 
 class SolverService:
-
     def solve_transportation(
         self, req: TransportationRequest
     ) -> TransportationSolution:

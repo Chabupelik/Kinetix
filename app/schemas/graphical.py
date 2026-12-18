@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 class GraphicalConstraint(BaseModel):
-
     a1: float
     a2: float
     sign: Literal["<=", ">=", "="] = "<="
@@ -17,7 +16,6 @@ class GraphicalConstraint(BaseModel):
 
 
 class GraphicalRequest(BaseModel):
-
     sense: Literal["max", "min"] = "max"
     c1: float
     c2: float
@@ -27,7 +25,6 @@ class GraphicalRequest(BaseModel):
 
 
 class GraphicalLineInfo(BaseModel):
-
     index: int
     label: str
     equation_latex: str
@@ -36,7 +33,6 @@ class GraphicalLineInfo(BaseModel):
 
 
 class GraphicalVertex(BaseModel):
-
     label: str
     x1: FormattedNumber
     x2: FormattedNumber
@@ -45,14 +41,12 @@ class GraphicalVertex(BaseModel):
 
 
 class GraphicalStep(BaseModel):
-
     title: str
     description: str
     latex: list[str] = Field(default_factory=list)
 
 
 class GraphicalPlotData(BaseModel):
-
     x_min: float
     x_max: float
     y_min: float
@@ -66,7 +60,6 @@ class GraphicalPlotData(BaseModel):
 
 
 class GraphicalSolution(BaseModel):
-
     status: Literal["optimal", "unbounded", "infeasible"]
     sense: Literal["max", "min"]
     is_bounded_region: bool

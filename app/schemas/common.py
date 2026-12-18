@@ -8,20 +8,17 @@ T = TypeVar("T")
 
 
 class ResponseOK(BaseModel, Generic[T]):
-
     status: str = "ok"
     data: T
 
 
 class ResponseError(BaseModel):
-
     status: str = "error"
     message: str
     details: list[str] | None = None
 
 
 class FormattedNumber(BaseModel):
-
     exact: str
     value: float
     latex: str
