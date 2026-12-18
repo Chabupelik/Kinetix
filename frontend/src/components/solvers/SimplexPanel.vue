@@ -143,7 +143,6 @@ onMounted(async () => {
         </div>
       </div>
 
-      <!-- Preset math formulation -->
       <div
         v-if="store.mode === 'preset' && presetConditionLatex.length"
         class="rounded-md border border-surface-border bg-surface-subtle px-4 py-3 space-y-1 text-sm overflow-x-auto"
@@ -156,7 +155,6 @@ onMounted(async () => {
         </div>
       </div>
 
-      <!-- Custom LP builder -->
       <form v-if="store.mode === 'custom'" class="space-y-4" @submit.prevent="solveCurrent">
         <div class="flex flex-wrap items-center gap-2">
           <button

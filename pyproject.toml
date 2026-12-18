@@ -6,10 +6,10 @@ target-version = "py312"
 select = ["E", "F", "W", "I", "UP"]
 
 ignore = [
-    "E501",    # Line too long
-    "E741",    # Ambiguous short variable names
-    "B008",    # FastAPI Depends()
-    "UP046",   # Generic classes
+    "E501",
+    "E741",
+    "B008",
+    "UP046",
 ]
 
 [tool.ruff.lint.isort]

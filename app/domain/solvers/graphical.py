@@ -47,7 +47,6 @@ def _clip_line_to_box(
     y_min: float,
     y_max: float,
 ) -> tuple[tuple[float, float], tuple[float, float]] | None:
-    """Intersect line a1*x + a2*y = rhs with axis-aligned box."""
     if abs(a1) < 1e-12 and abs(a2) < 1e-12:
         return None
     pts: list[tuple[float, float]] = []
@@ -87,7 +86,6 @@ def _sort_polygon_ccw(
 
 
 def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
-    """Solve a 2-variable linear programming problem via the graphical method."""
     c1 = to_fraction(req.c1)
     c2 = to_fraction(req.c2)
 
@@ -111,7 +109,6 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
     if req.non_negative_x2:
         all_constraints.append((Fraction(0), Fraction(1), ">=", Fraction(0), "x2≥0"))
 
-    # Step 1: Boundary lines & intercepts
     step1_latex: list[str] = []
     intercept_points: list[tuple[float, float]] = [(0.0, 0.0)]
     raw_line_infos: list[tuple[int, str, str, str, Fraction, Fraction, Fraction]] = []
@@ -136,7 +133,6 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
         intercepts_text = ", ".join(parts) if parts else "—"
         raw_line_infos.append((idx, label, eq_tex, intercepts_text, a1, a2, rhs))
 
-    # Step 2: Pairwise intersections & feasibility
     candidates: list[tuple[Fraction, Fraction]] = []
     for i in range(len(all_constraints)):
         a1_i, a2_i, _, b_i, _ = all_constraints[i]
@@ -154,7 +150,6 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
                 if (x1, x2) not in candidates:
                     candidates.append((x1, x2))
 
-    # Determine viewport bounds cleanly before rendering
     all_pts_float: list[tuple[float, float]] = [
         *intercept_points,
         *[(float(p[0]), float(p[1])) for p in candidates],
@@ -224,7 +219,6 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
             summary_latex=r"\text{Решений нет (ОДР пуста)}",
         )
 
-    # Check recession cone for unboundedness
     dir_candidates: list[tuple[Fraction, Fraction]] = [
         (Fraction(1), Fraction(0)),
         (Fraction(-1), Fraction(0)),
@@ -264,7 +258,6 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
 
     ordered = _sort_polygon_ccw(candidates)
 
-    # Compute shaded polygon for plotting (clipped to box if unbounded)
     if is_bounded_region:
         poly_coords = [(float(p[0]), float(p[1])) for p in ordered]
     else:
@@ -295,7 +288,6 @@ def solve_graphical(req: GraphicalRequest) -> GraphicalSolution:
             (float(p[0]), float(p[1])) for p in _sort_polygon_ccw(clipped_pts)
         ]
 
-    # Step 3: Evaluate vertices
     vertex_objs = [c1 * p[0] + c2 * p[1] for p in ordered]
     best_obj = max(vertex_objs) if req.sense == "max" else min(vertex_objs)
 

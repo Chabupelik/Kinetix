@@ -51,7 +51,6 @@ def test_open_problem_demand_exceeds_supply() -> None:
 
 
 def test_degeneracy_is_resolved_cleanly() -> None:
-    # Balanced 2x2 with equal row/col sums triggers degeneracy on initial step
     req_nw = TransportationRequest(
         supplies=[20, 30],
         demands=[20, 30],
@@ -64,7 +63,6 @@ def test_degeneracy_is_resolved_cleanly() -> None:
     )
     assert sol_nw.optimal_cost.exact == "110"
 
-    # Least-cost on [20,30]/[20,30] fills (0,0)=20 then (1,1)=30 (< m+n-1 = 3)
     req_lc = TransportationRequest(
         supplies=[20, 30],
         demands=[20, 30],

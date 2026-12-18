@@ -14,7 +14,6 @@ from app.schemas.transportation import TransportationRequest
 
 
 def get_presets_bundle() -> PresetsBundle:
-    """Return all built-in textbook presets from the methodological manual."""
     transport_v6 = TransportationRequest(
         supplies=[60, 20, 20],
         demands=[20, 10, 30, 40],

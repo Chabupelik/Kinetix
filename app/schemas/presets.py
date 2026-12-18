@@ -9,7 +9,6 @@ from app.schemas.transportation import TransportationRequest
 
 
 class NamedPresetTransportation(BaseModel):
-    """Transportation problem preset metadata and payload."""
 
     id: str
     title: str
@@ -19,7 +18,6 @@ class NamedPresetTransportation(BaseModel):
 
 
 class NamedPresetSimplex(BaseModel):
-    """Simplex LP problem preset metadata and payload."""
 
     id: str
     title: str
@@ -29,7 +27,6 @@ class NamedPresetSimplex(BaseModel):
 
 
 class NamedPresetGraphical(BaseModel):
-    """2D graphical LP preset metadata and payload."""
 
     id: str
     title: str
@@ -39,7 +36,6 @@ class NamedPresetGraphical(BaseModel):
 
 
 class NamedPresetQueueing(BaseModel):
-    """Queueing theory preset metadata and payload."""
 
     id: str
     title: str
@@ -49,7 +45,6 @@ class NamedPresetQueueing(BaseModel):
 
 
 class PresetsBundle(BaseModel):
-    """All textbook presets grouped by solver method."""
 
     transportation: list[NamedPresetTransportation]
     simplex: list[NamedPresetSimplex]

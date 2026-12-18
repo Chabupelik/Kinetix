@@ -39,7 +39,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
 
 <template>
   <div class="space-y-6">
-    <!-- Final answer summary -->
     <section
       class="rounded-lg border border-surface-border border-l-4 bg-surface-card p-5 space-y-3"
       :style="{ borderLeftColor: 'var(--success-text)' }"
@@ -87,7 +86,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
       </div>
     </section>
 
-    <!-- Initial allocation log (collapsible by default if long) -->
     <details class="rounded-lg border border-surface-border bg-surface-card p-4" open>
       <summary class="cursor-pointer text-sm font-semibold select-none">
         Опорный план ({{
@@ -107,7 +105,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
       </ol>
     </details>
 
-    <!-- Step navigation bar -->
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-surface-border bg-surface-card px-4 py-3">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-xs font-medium text-surface-muted mr-1">Итерации:</span>
@@ -182,7 +179,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
       </div>
     </div>
 
-    <!-- Iterations -->
     <section
       v-for="iter in visibleIterations"
       :key="iter.step_index"
@@ -195,7 +191,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
         </span>
       </div>
 
-      <!-- Scannable decision chips -->
       <div class="flex flex-wrap gap-2 text-xs font-mono tabular-nums">
         <span
           v-if="iter.is_optimal"
@@ -249,7 +244,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
         {{ iter.degeneracy_note }}
       </p>
 
-      <!-- Transportation tableau -->
       <div
         class="table-wrapper"
         tabindex="0"
@@ -352,7 +346,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
         </table>
       </div>
 
-      <!-- Potential equations -->
       <details class="rounded-md border border-surface-border bg-surface-subtle px-3 py-2">
         <summary class="cursor-pointer text-xs font-medium text-surface-muted select-none">
           Система уравнений для потенциалов uᵢ + vⱼ = cᵢⱼ ({{ iter.equations_latex.length }})
@@ -365,7 +358,6 @@ function formatCellCoord(iter: TransportationIteration, cell: [number, number] |
       </details>
     </section>
 
-    <!-- Cross-check via Simplex if triggered -->
     <section
       v-if="simplexCheck"
       class="rounded-lg border border-surface-border border-l-4 bg-surface-card p-5 space-y-2"

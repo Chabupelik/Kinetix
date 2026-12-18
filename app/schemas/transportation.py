@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 class TransportationRequest(BaseModel):
-    """Input payload for the transportation problem (method of potentials)."""
 
     supplies: list[float] = Field(min_length=2, max_length=12)
     demands: list[float] = Field(min_length=2, max_length=12)
@@ -19,7 +18,6 @@ class TransportationRequest(BaseModel):
 
 
 class TransportationCellInfo(BaseModel):
-    """Cell state within a transportation iteration matrix."""
 
     row: int
     col: int
@@ -34,7 +32,6 @@ class TransportationCellInfo(BaseModel):
 
 
 class TransportationIteration(BaseModel):
-    """Snapshot of one step or iteration in the potential method."""
 
     step_index: int
     title: str
@@ -54,7 +51,6 @@ class TransportationIteration(BaseModel):
 
 
 class TransportationSolution(BaseModel):
-    """Complete step-by-step solution of a transportation problem."""
 
     is_balanced: bool
     balance_note: str

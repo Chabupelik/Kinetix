@@ -1,4 +1,3 @@
-# Python cache
 __pycache__/
 *.pyc
 *.pyo
@@ -9,39 +8,30 @@ __pycache__/
 dist/
 build/
 
-# Virtual envs
 venv/
 .venv/
 env/
 
-# Ruff / Mypy caches
 .ruff_cache/
 .mypy_cache/
 .pytest_cache/
 
-# Frontend (built separately or served by reverse proxy)
 frontend/node_modules/
 frontend/dist/
 frontend/.vite/
 
-# Git
 .git/
 .gitignore
 
-# CI
 .github/
 
-# Secrets / local config
 .env
 .env.*
 !.env.example
 
-# Editor
 .vscode/
 .idea/
 
-# Docs
 README.md
 
-# Tests
 tests/

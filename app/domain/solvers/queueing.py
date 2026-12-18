@@ -31,7 +31,6 @@ def _state_label(k: int, n: int) -> str:
 
 
 def solve_queueing(req: QueueingRequest) -> QueueingSolution:
-    """Solve an M/M/n/0, M/M/n/m, or M/M/n/inf queueing system with exact Erlang formulas."""
     n = req.channels
     lam = to_fraction(req.arrival_rate)
 

@@ -20,11 +20,9 @@ const methods: { key: MethodKey; label: string }[] = [
 
 <template>
   <div class="min-h-screen flex flex-col bg-surface-canvas text-surface-text">
-    <!-- Header -->
     <header class="sticky top-0 z-20 border-b border-surface-border bg-surface-card">
       <div class="max-w-6xl mx-auto px-4 sm:px-6">
         <div class="flex flex-wrap items-center justify-between gap-3 py-3">
-          <!-- Brand -->
           <div class="flex items-center gap-2.5">
             <div class="w-8 h-8 rounded-md border border-surface-border bg-surface-subtle flex items-center justify-center">
               <Calculator class="w-4 h-4 text-surface-accent" />
@@ -35,7 +33,6 @@ const methods: { key: MethodKey; label: string }[] = [
             </div>
           </div>
 
-          <!-- Mode switcher + Theme toggle -->
           <div class="flex items-center gap-2.5">
             <div
               class="inline-flex rounded-md border border-surface-border bg-surface-subtle p-0.5 text-xs"
@@ -72,7 +69,6 @@ const methods: { key: MethodKey; label: string }[] = [
           </div>
         </div>
 
-        <!-- Method Navigation -->
         <nav aria-label="Методы решения" class="flex gap-1 overflow-x-auto -mb-px">
           <button
             v-for="m in methods"
@@ -93,7 +89,6 @@ const methods: { key: MethodKey; label: string }[] = [
       </div>
     </header>
 
-    <!-- Main workspace -->
     <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-4">
       <div
         v-if="store.errorMessage"

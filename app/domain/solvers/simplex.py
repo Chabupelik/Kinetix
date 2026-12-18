@@ -252,7 +252,6 @@ def _run_simplex_phase(
 
 
 def solve_simplex(req: SimplexRequest) -> SimplexSolution:
-    """Solve a linear programming problem using exact-fraction (two-phase) simplex."""
     n = len(req.objective)
     for idx, con in enumerate(req.constraints):
         if len(con.coeffs) != n:
@@ -283,7 +282,6 @@ def solve_simplex(req: SimplexRequest) -> SimplexSolution:
                 sign = "<="
         norm_constraints.append((coeffs, sign, rhs_val))
 
-    # Count extra variables
     slack_count = 0
     surplus_count = 0
     art_count = 0
@@ -307,7 +305,7 @@ def solve_simplex(req: SimplexRequest) -> SimplexSolution:
             art_count += 1
             a_idx = n + len(extra_names)
             extra_names.append(f"a_{idx + 1}")
-        else:  # "="
+        else:
             art_count += 1
             a_idx = n + len(extra_names)
             extra_names.append(f"a_{idx + 1}")
@@ -392,7 +390,6 @@ def solve_simplex(req: SimplexRequest) -> SimplexSolution:
                 summary_latex=r"\text{Решений нет (ОДР пуста)}",
             )
 
-        # Drive out any zero-valued artificial variables from basis or drop redundant rows
         rows_to_keep: list[int] = []
         non_art_cols = [j for j in range(total_cols) if j not in artificial_indices]
         for i in range(len(matrix)):
@@ -404,11 +401,9 @@ def solve_simplex(req: SimplexRequest) -> SimplexSolution:
                 if pivot_col_candidate is not None:
                     _pivot(matrix, rhs_vec, basis, i, pivot_col_candidate)
                     rows_to_keep.append(i)
-                # else redundant 0 = 0 row -> drop
             else:
                 rows_to_keep.append(i)
 
-        # Strip artificial columns and redundant rows for Phase 2
         col_remap = {old_j: new_j for new_j, old_j in enumerate(non_art_cols)}
         matrix = [[matrix[i][j] for j in non_art_cols] for i in rows_to_keep]
         rhs_vec = [rhs_vec[i] for i in rows_to_keep]

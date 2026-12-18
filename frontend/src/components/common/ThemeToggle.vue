@@ -28,7 +28,6 @@ function toggleScheme() {
       localStorage.setItem(STORAGE_KEY, target);
     }
   } catch {
-    // Ignore storage restriction
   }
 
   const meta = document.querySelector('meta[name="color-scheme"]');

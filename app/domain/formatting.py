@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 def to_fraction(value: float | int | str | Fraction) -> Fraction:
-    """Convert numeric input to an exact Fraction, validating finiteness."""
     if isinstance(value, Fraction):
         return value
     if isinstance(value, bool):
@@ -23,14 +22,12 @@ def to_fraction(value: float | int | str | Fraction) -> Fraction:
 
 
 def format_fraction(val: Fraction) -> str:
-    """Render Fraction cleanly as integer or 'p/q'."""
     if val.denominator == 1:
         return str(val.numerator)
     return f"{val.numerator}/{val.denominator}"
 
 
 def fraction_to_latex(val: Fraction) -> str:
-    """Render Fraction as LaTeX integer or \\frac{p}{q}."""
     if val.denominator == 1:
         return str(val.numerator)
     if val.numerator < 0:
@@ -39,7 +36,6 @@ def fraction_to_latex(val: Fraction) -> str:
 
 
 def make_formatted_number(val: Fraction | float | int) -> FormattedNumber:
-    """Build FormattedNumber from Fraction or numeric scalar."""
     frac = to_fraction(val)
     return FormattedNumber(
         exact=format_fraction(frac),
@@ -49,7 +45,6 @@ def make_formatted_number(val: Fraction | float | int) -> FormattedNumber:
 
 
 def format_float_number(val: float, precision: int = 6) -> FormattedNumber:
-    """Build FormattedNumber for irrational/long-precision floats."""
     rounded = round(val, precision)
     text = f"{rounded:.{precision}f}".rstrip("0").rstrip(".") or "0"
     return FormattedNumber(exact=text, value=rounded, latex=text)
@@ -59,7 +54,6 @@ def format_linear_expr_latex(
     coeffs: list[Fraction],
     var_names: list[str],
 ) -> str:
-    """Format a linear combination c_1 x_1 + c_2 x_2 ... in LaTeX."""
     parts: list[str] = []
     for coeff, name in zip(coeffs, var_names, strict=True):
         if coeff == 0:

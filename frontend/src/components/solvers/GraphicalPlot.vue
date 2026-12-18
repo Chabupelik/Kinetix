@@ -95,7 +95,6 @@ const gradientEnd = computed(() => {
         </marker>
       </defs>
 
-      <!-- Gridlines -->
       <g stroke="var(--border-color)" stroke-width="1" opacity="0.65">
         <line
           v-for="tx in xTicks"
@@ -115,7 +114,6 @@ const gradientEnd = computed(() => {
         />
       </g>
 
-      <!-- Axes -->
       <g stroke="var(--text-secondary)" stroke-width="1.5">
         <line
           v-if="plot.y_min <= 0 && plot.y_max >= 0"
@@ -133,7 +131,6 @@ const gradientEnd = computed(() => {
         />
       </g>
 
-      <!-- Feasible region polygon -->
       <polygon
         v-if="plot.feasible_polygon.length >= 3"
         :points="polygonPoints"
@@ -143,7 +140,6 @@ const gradientEnd = computed(() => {
         stroke-width="1.5"
       />
 
-      <!-- Constraint boundary lines -->
       <g v-for="(line, idx) in plot.lines" :key="line.index">
         <line
           v-if="line.segment"
@@ -156,7 +152,6 @@ const gradientEnd = computed(() => {
         />
       </g>
 
-      <!-- Optimal edge highlight -->
       <line
         v-if="plot.optimal_edge"
         :x1="toSvgX(plot.optimal_edge[0][0])"
@@ -167,7 +162,6 @@ const gradientEnd = computed(() => {
         stroke-width="3.5"
       />
 
-      <!-- Optimal level line -->
       <line
         v-if="plot.optimal_level_line"
         :x1="toSvgX(plot.optimal_level_line[0][0])"
@@ -179,7 +173,6 @@ const gradientEnd = computed(() => {
         stroke-dasharray="5 4"
       />
 
-      <!-- Gradient vector from origin -->
       <line
         v-if="gradientEnd"
         :x1="toSvgX(0)"
@@ -191,7 +184,6 @@ const gradientEnd = computed(() => {
         marker-end="url(#grad-arrow)"
       />
 
-      <!-- Vertices -->
       <g v-for="v in plot.vertices" :key="v.label">
         <circle
           v-if="v.is_optimal"
@@ -219,7 +211,6 @@ const gradientEnd = computed(() => {
         </text>
       </g>
 
-      <!-- Tick labels -->
       <g font-size="10" fill="var(--text-secondary)" class="font-mono">
         <text
           v-for="tx in xTicks"
@@ -244,7 +235,6 @@ const gradientEnd = computed(() => {
       </g>
     </svg>
 
-    <!-- Legend -->
     <div class="mt-3 flex flex-wrap gap-3 text-xs text-surface-muted border-t border-surface-border pt-3">
       <span
         v-for="(line, idx) in plot.lines"

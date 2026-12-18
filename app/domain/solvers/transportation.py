@@ -22,7 +22,6 @@ MAX_TRANSPORTATION_ITERATIONS = 100
 
 
 class _UnionFind:
-    """Disjoint-set structure to keep the transportation basis acyclic."""
 
     def __init__(self, size: int) -> None:
         self.parent = list(range(size))
@@ -354,7 +353,6 @@ def _find_cycle(
                 if nc == c:
                     continue
                 if len(path) >= 3 and nc == ec:
-                    # Next step vertically can return directly to enter_cell (er, ec)
                     return [*path, (r, nc)]
                 state = (r, nc, False)
                 if state not in visited_states and (r, nc) not in path:
@@ -401,7 +399,6 @@ def _total_cost(alloc: list[list[Fraction]], costs: list[list[Fraction]]) -> Fra
 
 
 def solve_transportation(req: TransportationRequest) -> TransportationSolution:
-    """Solve a transportation problem step-by-step using the method of potentials."""
     (
         supplies,
         demands,
@@ -547,7 +544,6 @@ def solve_transportation(req: TransportationRequest) -> TransportationSolution:
             )
         )
 
-        # Apply reallocation along the cycle
         for r, c, sign in cycle:
             if sign == "+":
                 alloc[r][c] += theta

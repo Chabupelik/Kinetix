@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 class GraphicalConstraint(BaseModel):
-    """Two-variable linear constraint."""
 
     a1: float
     a2: float
@@ -18,7 +17,6 @@ class GraphicalConstraint(BaseModel):
 
 
 class GraphicalRequest(BaseModel):
-    """Input payload for the 2D graphical LP solver."""
 
     sense: Literal["max", "min"] = "max"
     c1: float
@@ -29,7 +27,6 @@ class GraphicalRequest(BaseModel):
 
 
 class GraphicalLineInfo(BaseModel):
-    """Boundary line details and display segment for plotting."""
 
     index: int
     label: str
@@ -39,7 +36,6 @@ class GraphicalLineInfo(BaseModel):
 
 
 class GraphicalVertex(BaseModel):
-    """Feasible corner point with objective evaluation."""
 
     label: str
     x1: FormattedNumber
@@ -49,7 +45,6 @@ class GraphicalVertex(BaseModel):
 
 
 class GraphicalStep(BaseModel):
-    """Structured narrative step in the graphical solution."""
 
     title: str
     description: str
@@ -57,7 +52,6 @@ class GraphicalStep(BaseModel):
 
 
 class GraphicalPlotData(BaseModel):
-    """Geometry coordinates for clean SVG rendering."""
 
     x_min: float
     x_max: float
@@ -72,7 +66,6 @@ class GraphicalPlotData(BaseModel):
 
 
 class GraphicalSolution(BaseModel):
-    """Complete step-by-step solution of a 2D LP via the graphical method."""
 
     status: Literal["optimal", "unbounded", "infeasible"]
     sense: Literal["max", "min"]

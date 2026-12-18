@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 class LinearConstraint(BaseModel):
-    """Single linear inequality or equality constraint."""
 
     coeffs: list[float] = Field(min_length=1, max_length=30)
     sign: Literal["<=", ">=", "="] = "<="
@@ -16,7 +15,6 @@ class LinearConstraint(BaseModel):
 
 
 class SimplexRequest(BaseModel):
-    """Input payload for the simplex method LP solver."""
 
     sense: Literal["max", "min"] = "max"
     objective: list[float] = Field(min_length=2, max_length=30)
@@ -25,7 +23,6 @@ class SimplexRequest(BaseModel):
 
 
 class SimplexTableau(BaseModel):
-    """Snapshot of a single simplex tableau."""
 
     iteration: int
     phase: int
@@ -47,7 +44,6 @@ class SimplexTableau(BaseModel):
 
 
 class SimplexSolution(BaseModel):
-    """Complete step-by-step solution of an LP via the simplex method."""
 
     status: Literal["optimal", "unbounded", "infeasible"]
     sense: Literal["max", "min"]

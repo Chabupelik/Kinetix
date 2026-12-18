@@ -8,7 +8,6 @@ from app.schemas.common import FormattedNumber
 
 
 class QueueingRequest(BaseModel):
-    """Input payload for Markovian queueing system (СМО) solver."""
 
     channels: int = Field(ge=1, le=50)
     arrival_rate: float = Field(gt=0)
@@ -18,7 +17,6 @@ class QueueingRequest(BaseModel):
 
 
 class QueueingStep(BaseModel):
-    """Single derivation step with LaTeX formula."""
 
     title: str
     description: str
@@ -27,7 +25,6 @@ class QueueingStep(BaseModel):
 
 
 class QueueingStateProbability(BaseModel):
-    """Steady-state probability for k customers in the system."""
 
     state: int
     label: str
@@ -36,7 +33,6 @@ class QueueingStateProbability(BaseModel):
 
 
 class QueueingControlAnswer(BaseModel):
-    """Answer to one of the standard control questions."""
 
     number: int
     question: str
@@ -46,7 +42,6 @@ class QueueingControlAnswer(BaseModel):
 
 
 class QueueingSolution(BaseModel):
-    """Complete Erlang queueing model solution."""
 
     model_type: Literal["M/M/n/0", "M/M/n/m", "M/M/n/inf"]
     model_title: str

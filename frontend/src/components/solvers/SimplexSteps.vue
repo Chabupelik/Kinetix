@@ -29,7 +29,6 @@ const visibleTableaux = computed(() => {
 
 <template>
   <div class="space-y-6">
-    <!-- Final answer summary -->
     <section
       class="rounded-lg border border-surface-border border-l-4 bg-surface-card p-5 space-y-3"
       :style="{
@@ -80,7 +79,6 @@ const visibleTableaux = computed(() => {
       </div>
     </section>
 
-    <!-- Canonical form (collapsible if many equations) -->
     <details
       class="rounded-lg border border-surface-border bg-surface-card p-4"
       :open="solution.canonical_latex.length <= 6"
@@ -102,7 +100,6 @@ const visibleTableaux = computed(() => {
       </div>
     </details>
 
-    <!-- Stepper controls -->
     <div class="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-surface-border bg-surface-card px-4 py-3">
       <div class="flex flex-wrap items-center gap-2">
         <span class="text-xs font-medium text-surface-muted mr-1">Таблицы:</span>
@@ -174,7 +171,6 @@ const visibleTableaux = computed(() => {
       </div>
     </div>
 
-    <!-- Simplex tableaux -->
     <section
       v-for="tab in visibleTableaux"
       :key="`${tab.phase}-${tab.iteration}`"
@@ -187,7 +183,6 @@ const visibleTableaux = computed(() => {
         </span>
       </div>
 
-      <!-- Scannable pivot chips -->
       <div class="flex flex-wrap gap-2 text-xs">
         <span
           v-if="tab.pivot_col !== null && tab.pivot_row !== null"

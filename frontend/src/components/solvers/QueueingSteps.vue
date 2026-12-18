@@ -9,7 +9,6 @@ defineProps<{
 
 <template>
   <div class="space-y-6">
-    <!-- Header & KPI grid -->
     <section
       class="rounded-lg border border-surface-border border-l-4 bg-surface-card p-5 space-y-4"
       :style="{ borderLeftColor: 'var(--accent-color)' }"
@@ -108,7 +107,6 @@ defineProps<{
       </div>
     </section>
 
-    <!-- State probabilities distribution -->
     <section class="rounded-lg border border-surface-border bg-surface-card p-5 space-y-3">
       <h4 class="text-sm font-semibold">Финальные вероятности состояний СМО</h4>
       <div class="space-y-2.5">
@@ -133,7 +131,6 @@ defineProps<{
       </div>
     </section>
 
-    <!-- Step-by-step calculations -->
     <section class="space-y-3">
       <h4 class="text-sm font-semibold">Подробный ход расчёта</h4>
       <div
@@ -162,7 +159,6 @@ defineProps<{
       </div>
     </section>
 
-    <!-- Control questions (spacious 2-col card grid) -->
     <section class="rounded-lg border border-surface-border bg-surface-card p-5 space-y-4">
       <h4 class="text-sm font-semibold">Ответы на контрольные вопросы</h4>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-3">

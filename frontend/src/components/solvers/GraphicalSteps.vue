@@ -10,7 +10,6 @@ defineProps<{
 
 <template>
   <div class="space-y-6">
-    <!-- Final answer summary -->
     <section
       class="rounded-lg border border-surface-border border-l-4 bg-surface-card p-5 space-y-3"
       :style="{
@@ -63,7 +62,6 @@ defineProps<{
       </div>
     </section>
 
-    <!-- Plot + vertex table -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
       <div class="lg:col-span-7">
         <GraphicalPlot :plot="solution.plot" />

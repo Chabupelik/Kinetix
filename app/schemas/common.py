@@ -8,14 +8,12 @@ T = TypeVar("T")
 
 
 class ResponseOK(BaseModel, Generic[T]):
-    """Standard API success envelope."""
 
     status: str = "ok"
     data: T
 
 
 class ResponseError(BaseModel):
-    """Standard API error envelope."""
 
     status: str = "error"
     message: str
@@ -23,7 +21,6 @@ class ResponseError(BaseModel):
 
 
 class FormattedNumber(BaseModel):
-    """Exact rational representation paired with float value and LaTeX."""
 
     exact: str
     value: float

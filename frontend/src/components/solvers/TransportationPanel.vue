@@ -88,7 +88,6 @@ onMounted(async () => {
 
 <template>
   <div class="space-y-6">
-    <!-- Controls card -->
     <section class="rounded-lg border border-surface-border bg-surface-card p-5 space-y-4">
       <div class="grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
         <div class="min-w-0">
@@ -129,7 +128,6 @@ onMounted(async () => {
         </div>
       </div>
 
-      <!-- Preset condition matrix -->
       <div
         v-if="store.mode === 'preset' && activePreset"
         class="table-wrapper"
@@ -192,7 +190,6 @@ onMounted(async () => {
         </table>
       </div>
 
-      <!-- Custom editor -->
       <form v-else class="space-y-4" @submit.prevent="solveCurrent">
         <div class="flex flex-wrap gap-2">
           <button

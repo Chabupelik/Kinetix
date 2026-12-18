@@ -8,12 +8,10 @@ from app.schemas.transportation import TransportationRequest
 
 
 def get_presets() -> PresetsBundle:
-    """Return built-in textbook presets for all four methods."""
     return get_presets_bundle()
 
 
 def transportation_to_simplex(req: TransportationRequest) -> SimplexRequest:
-    """Convert a transportation problem into an equivalent canonical SimplexRequest."""
     m = len(req.supplies)
     n = len(req.demands)
     if len(req.costs) != m or any(len(row) != n for row in req.costs):
@@ -56,7 +54,6 @@ def transportation_to_simplex(req: TransportationRequest) -> SimplexRequest:
             coeffs[i * bn + j] = 1.0
         constraints.append(LinearConstraint(coeffs=coeffs, sign="=", rhs=supplies[i]))
 
-    # Drop the last demand equality because sum(supplies) == sum(demands) makes it redundant
     for j in range(bn - 1):
         coeffs = [0.0] * num_vars
         for i in range(bm):
